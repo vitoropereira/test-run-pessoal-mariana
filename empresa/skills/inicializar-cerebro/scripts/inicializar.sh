@@ -106,6 +106,28 @@ if [ -d "agentes/{{AGENTE_SLUG}}" ]; then
   git mv "agentes/{{AGENTE_SLUG}}" "agentes/$AGENTE_SLUG" 2>/dev/null || mv "agentes/{{AGENTE_SLUG}}" "agentes/$AGENTE_SLUG"
 fi
 
+# Remove rodapés meta-template stale (linha "*Gerado a partir...*" + separador "---"
+# órfão imediatamente acima — viraria lixo no repo do usuário final).
+FILES_WITH_FOOTER=$(grep -rl --include='*.md' -E '^\*Gerado a partir.*template-second-brain.*\*$' . 2>/dev/null || true)
+if [ -n "$FILES_WITH_FOOTER" ]; then
+  while IFS= read -r f; do
+    [ -z "$f" ] && continue
+    sed "${SED_INPLACE[@]}" -E '/^\*Gerado a partir.*template-second-brain.*\*$/d' "$f"
+    awk '
+      { lines[NR] = $0 }
+      END {
+        n = NR
+        while (n > 0 && lines[n] ~ /^[[:space:]]*$/) n--
+        if (n > 0 && lines[n] == "---") {
+          n--
+          while (n > 0 && lines[n] ~ /^[[:space:]]*$/) n--
+        }
+        for (i = 1; i <= n; i++) print lines[i]
+      }
+    ' "$f" > "${f}.tmp" && mv "${f}.tmp" "$f"
+  done <<< "$FILES_WITH_FOOTER"
+fi
+
 cat > ".cerebro-inicializado" <<EOF
 inicializado_em: $(date --iso-8601=seconds 2>/dev/null || date +"%Y-%m-%dT%H:%M:%S%z")
 tipo: pessoal
