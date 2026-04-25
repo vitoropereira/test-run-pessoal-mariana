@@ -15,7 +15,6 @@
 ## Empresa
 
 - **Nome:** {{EMPRESA}}
-- **Tipo:** {{TIPO_EMPRESA}}
 - **Timezone:** {{TIMEZONE}}
 - **Idioma:** {{IDIOMA}}
 
