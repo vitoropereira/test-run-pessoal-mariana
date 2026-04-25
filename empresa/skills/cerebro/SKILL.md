@@ -11,7 +11,7 @@ description: Carrega em paralelo os CLAUDE.md dos cérebros disponíveis em `~/b
 
 Detecta os cérebros presentes em `~/brains/` e lê o `CLAUDE.md` de cada um (1 mensagem, N tool calls Read em paralelo):
 
-- `{{FUNDADOR_1_SLUG}}-second-brain/CLAUDE.md` — cérebro pessoal de {{FUNDADOR_1}} (agente: {{AGENTE_PESSOAL_NOME}})
+- `{{FUNDADOR_1_SLUG}}-second-brain/CLAUDE.md` — cérebro pessoal de {{FUNDADOR_1}} (agente: {{AGENTE_NOME}})
 - `{{EMPRESA_SLUG}}-second-brain/CLAUDE.md` — cérebro do time (agente: {{AGENTE_TIME_NOME}})
 - `{{EMPRESA_SLUG}}-diretoria/CLAUDE.md` — cérebro da diretoria (agente: {{AGENTE_DIRETORIA_NOME}})
 
@@ -30,18 +30,18 @@ Membros do time que só têm 1 cérebro (`{{EMPRESA_SLUG}}-second-brain`) també
 3. Se algum symlink estiver quebrado ou permissão falhar, reportar qual falhou e seguir com os que carregou
 4. Confirmar em **1 linha curta**, listando agente de cada cérebro:
 
-   > 3 cérebros carregados: {{AGENTE_PESSOAL_NOME}} (pessoal), {{AGENTE_TIME_NOME}} (time), {{AGENTE_DIRETORIA_NOME}} (diretoria).
+   > 3 cérebros carregados: {{AGENTE_NOME}} (pessoal), {{AGENTE_TIME_NOME}} (time), {{AGENTE_DIRETORIA_NOME}} (diretoria).
 
    Se faltou algum:
 
-   > 2/3 cérebros carregados: {{AGENTE_PESSOAL_NOME}} ✓, {{AGENTE_TIME_NOME}} ✓, diretoria ✗ (symlink quebrado).
+   > 2/3 cérebros carregados: {{AGENTE_NOME}} ✓, {{AGENTE_TIME_NOME}} ✓, diretoria ✗ (symlink quebrado).
 
 ## O que NÃO faz
 
 - Não faz `git pull` — pra sincronizar com remoto, rodar manualmente.
 - Não distribui capturas — pra isso, `/team-sync`.
 - Não persiste sessão — pra isso, `/save`.
-- Não cria daily note — {{AGENTE_PESSOAL_NOME}} faz sob demanda.
+- Não cria daily note — {{AGENTE_NOME}} faz sob demanda.
 
 ## Relação com outras skills
 
