@@ -61,7 +61,7 @@ Default é **[4] só pessoal** — só sai se o diretor explicitar outro destino
 
 ### Passo 3 — Aplicar regra dos 3 gatilhos
 
-Se o conteúdo dispara qualquer dos 3 gatilhos (dinheiro com nome próprio, pessoa específica, peso contratual/jurídico):
+Se o conteúdo dispara qualquer dos 3 gatilhos (dinheiro com nome próprio, pessoa específica, peso contratual sensível ou jurídico — acordos de sócios, NDAs, M&A, litígio, advocacia/advisory; **não** contratos operacionais como gateway, hosting, SaaS recorrente):
 
 - **Destino obrigatório: diretoria** (não pode ir pro time)
 - Skill avisa se o diretor tentou marcar `[1] Time`:

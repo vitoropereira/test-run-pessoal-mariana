@@ -54,7 +54,8 @@ Quando `/team-sync` classifica um item, os 3 gatilhos indicam que **vai pra dire
 
 1. **Dinheiro com nome próprio** — salário, comissão, bônus individual
 2. **Pessoa específica** — avaliação, conflito, contratação
-3. **Peso contratual/jurídico** — contrato, NDA, litígio
+3. **Peso contratual sensível ou jurídico** — acordos de sócios, NDAs, M&A, litígio, escritório de advocacia/advisory.
+   - **Não é gatilho:** contratos operacionais (gateway de pagamento, hosting, SaaS recorrente, fornecedor padrão) — esses vão pra `empresa/operacoes` no cérebro do time.
 
 Se dispara qualquer: diretoria. Se não dispara: decide caso a caso (pode ir pra empresa ou ficar só pessoal).
 
